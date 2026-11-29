@@ -118,7 +118,7 @@ function confidence(count) {
 export default async function handler(req, res) {
   res.setHeader("Cache-Control", "no-store");
   if (req.method !== "GET") return res.status(405).json({ error: "Method not allowed" });
-  const key = process.env.SOLDGRAPH_KEY;
+  const key = process.env.SOLDGRAPH_API_KEY || process.env.SOLDGRAPH_KEY;
   if (!key) return res.status(503).json({ error: "Live data is not configured yet.", setup: "Add SOLDGRAPH_KEY as a server-side environment variable. Never expose it in browser code." });
 
   const q = String(req.query.q || "").trim().replace(/\s+/g, " ").slice(0, 200);
