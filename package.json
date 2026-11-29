@@ -1,0 +1,13 @@
+{
+  "name": "rack-index",
+  "version": "0.3.0",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "dev": "vercel dev",
+    "test": "node --test"
+  },
+  "devDependencies": {
+    "vercel": "^39.0.0"
+  }
+}
